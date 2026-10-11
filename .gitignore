@@ -1,0 +1,31 @@
+# Data files (too large for GitHub)
+data/raw/
+data/processed/
+data/features/
+*.parquet
+*.h5
+
+# Models
+models/*.pkl
+models/*.joblib
+
+# Environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/*.log
+
+# Results (optional - you may want to commit these)
+# results/
