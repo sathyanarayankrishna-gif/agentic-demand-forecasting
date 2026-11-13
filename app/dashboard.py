@@ -45,8 +45,11 @@ def load_data():
 @st.cache_data
 def load_results(filename):
     path = RESULTS_DIR / filename
-    if path.exists():
-        return pd.read_csv(path)
+    if path.exists() and path.stat().st_size > 10:
+        try:
+            return pd.read_csv(path)
+        except pd.errors.EmptyDataError:
+            return None
     return None
 
 def load_pipeline_log(item_id, store_id):
