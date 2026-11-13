@@ -58,22 +58,28 @@ def load_pipeline_log(item_id, store_id):
 
 
 df = load_data()
-
-if df is None:
-    st.error("No data found! Run the data pipeline first:")
-    st.code("python data/data_pipeline.py", language="bash")
-    st.stop()
+HAS_FULL_DATA = df is not None
 
 
 # sidebar - pick item and store
 
 st.sidebar.header("Controls")
 
-stores = sorted(df["store_id"].unique())
-selected_store = st.sidebar.selectbox("Store", stores, index=0)
-
-items = sorted(df[df["store_id"] == selected_store]["item_id"].unique())
-selected_item = st.sidebar.selectbox("Item", items, index=0)
+if HAS_FULL_DATA:
+    stores = sorted(df["store_id"].unique())
+    selected_store = st.sidebar.selectbox("Store", stores, index=0)
+    items = sorted(df[df["store_id"] == selected_store]["item_id"].unique())
+    selected_item = st.sidebar.selectbox("Item", items, index=0)
+else:
+    pipeline_res = load_results("pipeline_results.csv")
+    if pipeline_res is not None and "store_id" in pipeline_res.columns:
+        stores = sorted(pipeline_res["store_id"].unique())
+        selected_store = st.sidebar.selectbox("Store", stores, index=0)
+        items = sorted(pipeline_res[pipeline_res["store_id"] == selected_store]["item_id"].unique())
+        selected_item = st.sidebar.selectbox("Item", items, index=0)
+    else:
+        selected_store = st.sidebar.text_input("Store ID", "CA_1")
+        selected_item = st.sidebar.text_input("Item ID", "HOBBIES_1_001")
 
 st.sidebar.divider()
 st.sidebar.subheader("Ask the System")
