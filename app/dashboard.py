@@ -62,6 +62,9 @@ def load_pipeline_log(item_id, store_id):
 
 df = load_data()
 HAS_FULL_DATA = df is not None
+if not HAS_FULL_DATA:
+    df = pd.DataFrame(columns=["item_id", "store_id", "date", "sales", "split",
+                                "rolling_mean_7", "rolling_std_7"])
 
 
 # sidebar - pick item and store
